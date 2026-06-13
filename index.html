@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💊 Smart Medicine Advisor</title>
+  <style>
+    /* Your CSS here (same as before) */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      transition: all 0.6s ease;
+    }
+    .hidden { display: none; }
+    .welcome-screen, .app-container {
+      text-align: center; max-width: 450px; width: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 10px; letter-spacing: 1px; }
+    p { font-size: 1rem; margin-bottom: 25px; color: #ddd; }
+    button {
+      background: #00bfa6; color: white; border: none;
+      padding: 12px 30px; font-size: 1rem; border-radius: 10px;
+      cursor: pointer; transition: 0.3s;
+    }
+    button:hover {
+      background: #009e8b; transform: scale(1.05);
+    }
+    textarea {
+      width: 100%; height: 100px; border: none; border-radius: 10px;
+      padding: 12px; font-size: 1rem; margin-bottom: 20px;
+      resize: none; outline: none;
+    }
+    .result {
+      margin-top: 20px; font-size: 1.05rem; color: #e3f2fd;
+    }
+    .medicine-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px; border-radius: 12px; margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+    .medicine-card h3 {
+      margin-bottom: 8px; color: #00e5ff;
+    }
+    .medicine-card p {
+      color: #e0f7fa; font-size: 0.95rem; margin: 4px 0;
+    }
+    footer {
+      margin-top: 30px; font-size: 0.85rem; color: #ccc; text-align: center;
+    }
+    footer b { font-weight: 500; color: #00bfa6; }
+  </style>
+</head>
+
+<body>
+  <!-- Welcome Section -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <h1>💊 Smart Medicine Advisor</h1>
+    <p>Your personal AI health companion</p>
+    <button id="startBtn">Get Started</button>
+  </div>
+
+  <!-- Main App Section -->
+  <div class="app-container hidden" id="appContainer">
+    <h2>Describe your symptoms</h2>
+    <textarea id="symptoms" placeholder="e.g. fever, cough, headache..."></textarea>
+    <button id="getMedicineBtn">Find Medicine</button>
+
+    <div id="result" class="result"></div>
+    <footer>Created collaboratively by individuals — for everyone 🌍</footer>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const appContainer = document.getElementById('appContainer');
+    const getMedicineBtn = document.getElementById('getMedicineBtn');
+    const resultDiv = document.getElementById('result');
+
+    startBtn.addEventListener('click', () => {
+      welcomeScreen.classList.add('hidden');
+      appContainer.classList.remove('hidden');
+    });
+
+    getMedicineBtn.addEventListener('click', async () => {
+      const symptoms = document.getElementById('symptoms').value.trim();
+      if (!symptoms) {
+        resultDiv.innerHTML = "⚠️ Please enter your symptoms first!";
+        return;
+      }
+
+      resultDiv.innerHTML = "⏳ Finding best medicine suggestion...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/get_medicine", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ symptoms })
+        });
+
+        const data = await response.json();
+
+        if (Array.isArray(data.medicine)) {
+          if (data.medicine.length === 0) {
+            resultDiv.innerHTML = "❌ No suitable medicine found.";
+          } else {
+            resultDiv.innerHTML = data.medicine.map(m => `
+              <div class="medicine-card">
+                <h3>${m.name}</h3>
+                <p><b>Use:</b> ${m.use}</p>
+                <p><b>Dose:</b> ${m.dose}</p>
+              </div>
+            `).join("");
+          }
+        } else if (typeof data.medicine === "object" && data.medicine !== null) {
+          resultDiv.innerHTML = `
+            <div class="medicine-card">
+              <h3>${data.medicine.name}</h3>
+              <p><b>Use:</b> ${data.medicine.use}</p>
+              <p><b>Dose:</b> ${data.medicine.dose}</p>
+            </div>`;
+        } else {
+          resultDiv.innerHTML = `💊 <b>Suggestion:</b> ${data.medicine || "No suggestion available"}`;
+        }
+      } catch (error) {
+        console.error(error);
+        resultDiv.innerHTML = "❌ Error connecting to backend. Make sure Flask is running.";
+      }
+    });
+  </script>
+</body>
+</html>

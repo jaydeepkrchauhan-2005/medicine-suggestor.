@@ -1,0 +1,62 @@
+[
+  {
+    "medicine": "Paracetamol",
+    "use": "Used to treat fever and mild pain.",
+    "dose": "500 mg twice a day",
+    "symptoms": ["fever", "headache", "body pain"]
+  },
+  {
+    "medicine": "Amoxicillin",
+    "use": "Used for bacterial infections.",
+    "dose": "250 mg thrice a day",
+    "symptoms": ["infection", "sore throat", "cough", "bacterial infection"]
+  },
+  {
+    "medicine": "Ibuprofen",
+    "use": "Used for pain relief and inflammation.",
+    "dose": "400 mg as needed",
+    "symptoms": ["pain", "swelling", "toothache", "inflammation"]
+  },
+  {
+    "medicine": "Cetirizine",
+    "use": "Used to relieve allergy symptoms such as runny nose, sneezing, and itching.",
+    "dose": "10 mg once a day",
+    "symptoms": ["allergy", "runny nose", "sneezing", "itching"]
+  },
+  {
+    "medicine": "Azithromycin",
+    "use": "Used to treat respiratory infections, skin infections, and certain STDs.",
+    "dose": "500 mg once daily for 3 days",
+    "symptoms": ["infection", "cough", "throat pain", "respiratory infection"]
+  },
+  {
+    "medicine": "Omeprazole",
+    "use": "Used to reduce stomach acid, treat acidity and ulcers.",
+    "dose": "20 mg once a day before meals",
+    "symptoms": ["acidity", "heartburn", "stomach pain"]
+  },
+  {
+    "medicine": "Metformin",
+    "use": "Used to control blood sugar levels in type 2 diabetes.",
+    "dose": "500 mg twice daily with meals",
+    "symptoms": ["diabetes", "high blood sugar"]
+  },
+  {
+    "medicine": "Losartan",
+    "use": "Used to treat high blood pressure and protect kidneys in diabetic patients.",
+    "dose": "50 mg once daily",
+    "symptoms": ["high blood pressure", "hypertension"]
+  },
+  {
+    "medicine": "Aspirin",
+    "use": "Used as a pain reliever and to prevent blood clots in heart patients.",
+    "dose": "75–150 mg once daily",
+    "symptoms": ["pain", "heart problem", "chest pain", "headache"]
+  },
+  {
+    "medicine": "Dolo 650",
+    "use": "Used to reduce fever and body pain similar to paracetamol.",
+    "dose": "650 mg every 6–8 hours if needed",
+    "symptoms": ["fever", "body pain", "cold"]
+  }
+]
